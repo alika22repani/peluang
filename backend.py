@@ -55,7 +55,10 @@ def hitung(nama, q, x):
 def ai(data, key, model="gemini-3.5-flash-lite"):
     prompt = f"""Kamu dosen statistika. Data: {json.dumps(data, ensure_ascii=False)}
 Balas JSON: {{"ringkasan":"rangkuman semua hasil, bahasa Indonesia sederhana","soal":[{{"pertanyaan":"studi kasus","jawaban":"penjelasan"}}]}}
-Buat 3 soal. Pakai hanya angka dari data, jangan menghitung ulang. Tanpa LaTeX."""
+Buat 3 soal STUDI KASUS. Setiap soal wajib berupa cerita nyata 3-4 kalimat (misalnya pabrik, kampus, rumah sakit, atau toko) dengan tokoh atau tempat, yang cocok dengan jenis distribusi dan parameternya.
+Akhiri dengan pertanyaan memakai bahasa sehari-hari, misalnya "berapa peluang tepat 5 produk cacat?", bukan "berapa nilai P(X=5)".
+Jawaban berisi: alasan memakai distribusi ini, nilai yang diketahui, hasil, dan kesimpulan sesuai cerita.
+Pakai hanya angka dari data, jangan menghitung ulang. Bulatkan 4 angka di belakang koma. Tanpa LaTeX."""
     r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         headers={"x-goog-api-key": key}, timeout=60,
         json={"contents":[{"parts":[{"text":prompt}]}], "generationConfig":{"responseMimeType":"application/json"}})
